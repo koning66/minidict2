@@ -412,7 +412,7 @@ function search(){
   var t = q.value.trim().toLowerCase();
   if(!t){ showMsg('🔍','先輸入一個英文單字吧！'); return; }
   
-  var hit = DB.find(function(d){ return d.w === t; });
+  var hit = DB.find(function(d){ return String(d.w || '').toLowerCase() === t; });
   if(hit){ 
     showWord(hit); 
     return; 
